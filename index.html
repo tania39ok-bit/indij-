@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pueblos Indígenas de México</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #C0392B;
+    --naranja: #E67E22;
+    --amarillo: #F1C40F;
+    --verde: #27AE60;
+    --turquesa: #1ABC9C;
+    --azul: #2980B9;
+    --morado: #8E44AD;
+    --cafe: #7D5524;
+    --crema: #FDF6E3;
+    --negro: #1A0A00;
+    --blanco: #FFFDF7;
+    --dorado: #D4A017;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--crema);
+    color: var(--negro);
+    overflow-x: hidden;
+  }
+
+  /* ── PATRÓN GEOMÉTRICO DECORATIVO ── */
+  .patron {
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(192,57,43,0.07) 10px, rgba(192,57,43,0.07) 20px),
+      repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(39,174,96,0.07) 10px, rgba(39,174,96,0.07) 20px);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(26,10,0,0.92);
+    backdrop-filter: blur(10px);
+    padding: 0.8rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 3px solid var(--dorado);
+  }
+  nav .logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--dorado); font-size: 1.1rem; font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  nav ul { list-style: none; display: flex; gap: 1.5rem; }
+  nav ul li a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px;
+    transition: color 0.3s;
+  }
+  nav ul li a:hover { color: var(--amarillo); }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
+  .nav-toggle span {
+    display: block; width: 25px; height: 2px; background: var(--dorado);
+    margin: 5px 0; transition: 0.3s;
+  }
+
+  /* ── HERO ── */
+  #inicio {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1A0A00 0%, #3D1C02 40%, #6B3A2A 70%, #8B4513 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 8rem 2rem 4rem;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.12;
+    background-image:
+      repeating-linear-gradient(0deg, var(--amarillo) 0px, var(--amarillo) 2px, transparent 2px, transparent 40px),
+      repeating-linear-gradient(90deg, var(--rojo) 0px, var(--rojo) 2px, transparent 2px, transparent 40px);
+  }
+  .hero-diamonds {
+    position: absolute; inset: 0; opacity: 0.08;
+    background-image: repeating-linear-gradient(45deg, var(--turquesa) 0, var(--turquesa) 1px, transparent 0, transparent 50%),
+                      repeating-linear-gradient(135deg, var(--naranja) 0, var(--naranja) 1px, transparent 0, transparent 50%);
+    background-size: 30px 30px;
+  }
+  .hero-content {
+    position: relative; text-align: center; max-width: 860px; z-index: 2;
+    animation: fadeUp 1.2s ease both;
+  }
+  .hero-ornament {
+    font-size: 3rem; margin-bottom: 1rem;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+  .hero-tag {
+    display: inline-block;
+    background: var(--dorado); color: var(--negro);
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.3rem 1rem; border-radius: 2px; margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    color: var(--blanco); line-height: 1.1; font-weight: 900;
+    margin-bottom: 1rem;
+  }
+  h1 span { color: var(--amarillo); }
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,0.75);
+    max-width: 600px; margin: 0 auto 2.5rem; line-height: 1.8;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+    margin-top: 3rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; color: var(--amarillo); display: block;
+  }
+  .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── SEPARADORES ── */
+  .separador {
+    height: 8px;
+    background: linear-gradient(90deg, var(--rojo), var(--naranja), var(--amarillo), var(--verde), var(--turquesa), var(--azul), var(--morado), var(--rojo));
+    background-size: 200% auto;
+    animation: rainbow 4s linear infinite;
+  }
+  @keyframes rainbow { to { background-position: 200% center; } }
+
+  .zigzag {
+    height: 30px; width: 100%;
+    background: linear-gradient(135deg, var(--cafe) 25%, transparent 25%) -20px 0,
+                linear-gradient(225deg, var(--cafe) 25%, transparent 25%) -20px 0,
+                linear-gradient(315deg, var(--cafe) 25%, transparent 25%),
+                linear-gradient(45deg, var(--cafe) 25%, transparent 25%);
+    background-size: 40px 30px;
+    background-color: var(--crema);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    font-weight: 700; color: var(--naranja); margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900; line-height: 1.2; margin-bottom: 1.5rem;
+    color: var(--negro);
+  }
+  h2 span { color: var(--rojo); }
+  .intro-text {
+    font-size: 1.05rem; line-height: 1.9; color: #3A2010;
+    max-width: 750px;
+  }
+
+  /* ── DIVERSIDAD ── */
+  #diversidad { background: var(--negro); color: var(--blanco); }
+  #diversidad h2 { color: var(--blanco); }
+  #diversidad h2 span { color: var(--dorado); }
+  #diversidad .intro-text { color: rgba(255,255,255,0.7); }
+
+  .pueblos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .pueblo-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 1.5rem;
+    cursor: pointer; transition: all 0.35s ease;
+    position: relative; overflow: hidden;
+  }
+  .pueblo-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: var(--color, var(--dorado));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .pueblo-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.1); border-color: var(--color, var(--dorado)); }
+  .pueblo-card:hover::before { transform: scaleX(1); }
+  .pueblo-icon { font-size: 2rem; margin-bottom: 0.7rem; }
+  .pueblo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--blanco);
+    margin-bottom: 0.4rem;
+  }
+  .pueblo-region {
+    font-size: 0.75rem; color: rgba(255,255,255,0.5);
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.7rem;
+  }
+  .pueblo-desc { font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+  .pueblo-hablantes {
+    margin-top: 0.8rem; display: inline-block;
+    font-size: 0.7rem; letter-spacing: 1px;
+    background: rgba(255,255,255,0.1); padding: 0.2rem 0.6rem; border-radius: 20px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── APORTACIONES ── */
+  #aportaciones { background: var(--crema); }
+  .aport-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+  }
+  .aport-card {
+    border-radius: 16px; padding: 2rem;
+    background: var(--blanco);
+    border: 2px solid transparent;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: all 0.35s;
+    cursor: pointer;
+  }
+  .aport-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--ac, var(--rojo));
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+  }
+  .aport-header {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+  }
+  .aport-icon {
+    width: 56px; height: 56px; border-radius: 12px;
+    background: var(--ac, var(--rojo));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; flex-shrink: 0;
+  }
+  .aport-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--negro);
+  }
+  .aport-body { font-size: 0.9rem; line-height: 1.75; color: #5A3A20; }
+  .aport-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tag {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;
+    padding: 0.2rem 0.6rem; border-radius: 20px;
+    background: var(--ac, var(--rojo)); color: var(--blanco);
+    opacity: 0.85;
+  }
+
+  /* ── DISTRIBUCIÓN GEOGRÁFICA ── */
+  #distribucion {
+    background: linear-gradient(135deg, #1a3a2a 0%, #0d1f16 100%);
+    color: var(--blanco);
+  }
+  #distribucion h2 { color: var(--blanco); }
+  #distribucion h2 span { color: var(--turquesa); }
+  #distribucion .intro-text { color: rgba(255,255,255,0.7); }
+
+  .mapa-container {
+    margin-top: 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+  }
+  .mapa-svg-wrap {
+    background: rgba(255,255,255,0.04);
+    border-radius: 16px; padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .mapa-svg-wrap svg { width: 100%; height: auto; }
+  .regiones-list { display: flex; flex-direction: column; gap: 1rem; }
+  .region-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: rgba(255,255,255,0.05); border-radius: 12px; padding: 1.2rem;
+    border-left: 4px solid var(--rc, var(--turquesa));
+    transition: background 0.3s;
+  }
+  .region-item:hover { background: rgba(255,255,255,0.1); }
+  .region-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .region-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; color: var(--blanco); margin-bottom: 0.3rem;
+  }
+  .region-desc { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+  /* ── RETOS ── */
+  #retos { background: #FFF8F0; }
+  .retos-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .reto-card {
+    background: var(--blanco); border-radius: 14px; padding: 1.8rem;
+    border-top: 5px solid var(--rc, var(--rojo));
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .reto-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .reto-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .reto-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--negro);
+  }
+  .reto-desc { font-size: 0.87rem; line-height: 1.75; color: #5A3020; }
+  .reto-stat {
+    margin-top: 1rem; font-size: 1.5rem; font-family: 'Playfair Display', serif;
+    font-weight: 900; color: var(--rc, var(--rojo));
+  }
+  .reto-stat-label { font-size: 0.72rem; color: #999; }
+
+  /* ── DERECHOS ── */
+  #derechos {
+    background: linear-gradient(160deg, #4A0E0E 0%, #7A2020 50%, #C0392B 100%);
+    color: var(--blanco);
+  }
+  #derechos h2 { color: var(--blanco); }
+  #derechos h2 span { color: var(--amarillo); }
+  .derechos-content {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem;
+  }
+  .derechos-text .intro-text { color: rgba(255,255,255,0.8); }
+  .derechos-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .derecho-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem; background: rgba(255,255,255,0.08); border-radius: 10px;
+    transition: background 0.3s;
+  }
+  .derecho-item:hover { background: rgba(255,255,255,0.15); }
+  .derecho-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--amarillo); color: var(--negro);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 0.85rem; flex-shrink: 0;
+  }
+  .derecho-txt { font-size: 0.88rem; color: rgba(255,255,255,0.85); line-height: 1.6; }
+  .quote-box {
+    background: rgba(255,255,255,0.08);
+    border-left: 4px solid var(--amarillo);
+    border-radius: 0 12px 12px 0;
+    padding: 2rem;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-style: italic; line-height: 1.6;
+    color: var(--blanco); margin-bottom: 1.5rem;
+  }
+  .quote-symbols {
+    display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem;
+  }
+  .qs {
+    width: 50px; height: 50px; border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; transition: transform 0.2s;
+  }
+  .qs:hover { transform: scale(1.2); }
+
+  /* ── PATRÓN TEXTIL VISUAL ── */
+  .textil-banner {
+    height: 60px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--rojo) 0px, var(--rojo) 20px,
+      var(--naranja) 20px, var(--naranja) 40px,
+      var(--amarillo) 40px, var(--amarillo) 60px,
+      var(--verde) 60px, var(--verde) 80px,
+      var(--turquesa) 80px, var(--turquesa) 100px,
+      var(--azul) 100px, var(--azul) 120px,
+      var(--morado) 120px, var(--morado) 140px,
+      var(--cafe) 140px, var(--cafe) 160px
+    );
+    position: relative; overflow: hidden;
+  }
+  .textil-banner::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 20px,
+      rgba(0,0,0,0.15) 20px, rgba(0,0,0,0.15) 22px,
+      transparent 22px, transparent 30px,
+      rgba(255,255,255,0.1) 30px, rgba(255,255,255,0.1) 32px
+    );
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--negro);
+    padding: 3rem 2rem; text-align: center;
+    border-top: 3px solid var(--dorado);
+  }
+  footer .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--dorado); margin-bottom: 1rem;
+  }
+  footer p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.8; }
+  .footer-ornaments { font-size: 1.5rem; letter-spacing: 1rem; margin: 1rem 0; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    nav ul.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--negro); padding: 1rem 2rem; gap: 0.8rem; }
+    .nav-toggle { display: block; }
+    .mapa-container { grid-template-columns: 1fr; }
+    .derechos-content { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">🌿 Pueblos Indígenas MX</div>
+  <ul id="nav-menu">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#diversidad">Diversidad</a></li>
+    <li><a href="#aportaciones">Aportaciones</a></li>
+    <li><a href="#distribucion">Distribución</a></li>
+    <li><a href="#retos">Retos</a></li>
+    <li><a href="#derechos">Derechos</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-pattern"></div>
+  <div class="hero-diamonds"></div>
+  <div class="hero-content">
+    <div class="hero-ornament">🪶</div>
+    <div class="hero-tag">Patrimonio Vivo de México</div>
+    <h1>Población <span>Indígena</span><br>en México</h1>
+    <p class="hero-sub">
+      Los pueblos indígenas son comunidades originarias que han conservado sus tradiciones, costumbres, lenguas y formas de organización social a lo largo del tiempo. Son la raíz profunda de la identidad mexicana.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">23.2M</span>
+        <span class="stat-label">Personas indígenas</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">68</span>
+        <span class="stat-label">Lenguas nacionales</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">364</span>
+        <span class="stat-label">Variantes lingüísticas</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">~19%</span>
+        <span class="stat-label">De la población total</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separador"></div>
+
+<!-- DIVERSIDAD -->
+<section id="diversidad">
+  <div class="section-inner">
+    <p class="section-label reveal">✦ Raíces y culturas</p>
+    <h2 class="reveal">Diversidad Cultural de los <span>Pueblos Indígenas</span></h2>
+    <p class="intro-text reveal">
+      México alberga una extraordinaria riqueza cultural con 68 pueblos indígenas reconocidos. Cada uno posee su propia lengua, cosmovisión, expresiones artísticas y formas de organización. Esta pluralidad es uno de los patrimonios más valiosos de nuestra nación.
+    </p>
+
+    <div class="pueblos-grid">
+
+      <div class="pueblo-card reveal reveal-delay-1" style="--color:#E67E22">
+        <div class="pueblo-icon">🌽</div>
+        <div class="pueblo-name">Náhuatl</div>
+        <div class="pueblo-region">Centro y Sur</div>
+        <div class="pueblo-desc">Herederos del Imperio Azteca, guardianes del calendario, la astronomía y la poesía en flor. Su lengua es la más hablada entre los pueblos indígenas.</div>
+        <span class="pueblo-hablantes">~1.7 millones de hablantes</span>
+      </div>
+
+      <div class="pueblo-card reveal reveal-delay-2" style="--color:#27AE60">
+        <div class="pueblo-icon">🌲</div>
+        <div class="pueblo-name">Maya</div>
+        <div class="pueblo-region">Sureste</div>
+        <div class="pueblo-desc">Creadores de una de las civilizaciones más avanzadas, con escritura jeroglífica, observatorios astronómicos y ciudades monumentales en la selva.</div>
+        <span class="pueblo-hablantes">~800,000 hablantes</span>
+      </div>
+
+      <div class="pueblo-card reveal reveal-delay-3" style="--color:#C0392B">
+        <div class="pueblo-icon">🏔️</div>
+        <div class="pueblo-name">Mixteco</div>
+        <div class="pueblo-region">Oaxaca, Guerrero, Puebla</div>
+        <div class="pueblo-desc">Maestros orfebres y pintores de códices. Los mixtecas conservan una rica tradición oral y artística que abarca siglos de historia.</div>
+        <span class="pueblo-hablantes">~527,000 hablantes</span>
+      </div>
+
+      <div class="pueblo-card reveal reveal-delay-4" style="--color:#2980B9">
+        <div class="pueblo-icon">🦅</div>
+        <div class="pueblo-name">Zapoteco</div>
+        <div class="pueblo-region">Oaxaca</div>
+        <div class="pueblo-desc">Constructores de Monte Albán, uno de los centros urbanos más antiguos de América. Poseen una rica tradición textil y musical única.</div>
+        <span class="pueblo-hablantes">~460,000 hablantes</span>
+      </div>
+
+      <div class="pueblo-card reveal reveal-delay-1" style="--color:#8E44AD">
+        <div class="pueblo-icon">🎨</div>
+        <div class="pueblo-name">Otomí</div>
+        <div class="pueblo-region">Centro-Norte</div>
+        <div class="pueblo-desc">Reconocidos por sus intrincados bordados y papel amate. Su cosmovisión integra el equilibrio entre la naturaleza y el ser humano.</div>
+        <span class="pueblo-hablantes">~270,000 hablantes</span>
+      </div>
+
+      <div class="pueblo-card reveal reveal-delay-2" style="--color:#1ABC9C">
+        <div class="pueblo-icon">🌺</div>
+        <div class="pueblo-name">Totonaca</div>
+        <div class="pueblo-region">Veracruz, Puebla</div>
+        <div class="pueblo-desc">Creadores del Tajín y la ceremonia de los Voladores, declarada Patrimonio Cultural Inmaterial de la Humanidad por la UNESCO.</div>
+        <span class="pueblo-hablantes">~415,000 hablantes</span>
+      </div>
+
+      <div class="pueblo-card reveal reveal-delay-3" style="--color:#D4A017">
+        <div class="pueblo-icon">🦋</div>
+        <div class="pueblo-name">Purépecha</div>
+        <div class="pueblo-region">Michoacán</div>
+        <div class="pueblo-desc">El único pueblo que resistió la expansión azteca. Sus artesanías de madera lacada, cobre y paja son reconocidas internacionalmente.</div>
+        <span class="pueblo-hablantes">~150,000 hablantes</span>
+      </div>
+
+      <div class="pueblo-card reveal reveal-delay-4" style="--color:#E74C3C">
+        <div class="pueblo-icon">🌵</div>
+        <div class="pueblo-name">Rarámuri</div>
+        <div class="pueblo-region">Chihuahua (Sierra Tarahumara)</div>
+        <div class="pueblo-desc">Conocidos como los "pies ligeros", famosos por sus habilidades para correr distancias enormes. Habitan las Barrancas del Cobre.</div>
+        <span class="pueblo-hablantes">~90,000 hablantes</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="zigzag"></div>
+
+<!-- APORTACIONES -->
+<section id="aportaciones">
+  <div class="section-inner">
+    <p class="section-label reveal">✦ Legado y saberes</p>
+    <h2 class="reveal">Aportaciones a la <span>Humanidad</span></h2>
+    <p class="intro-text reveal">
+      Los pueblos indígenas de México han enriquecido al mundo con conocimientos que hoy son parte fundamental de nuestra vida cotidiana: desde los alimentos en nuestra mesa hasta los remedios que nos curan.
+    </p>
+
+    <div class="aport-grid">
+
+      <div class="aport-card reveal" style="--ac:#E67E22">
+        <div class="aport-header">
+          <div class="aport-icon" style="background:#E67E22">🌽</div>
+          <div class="aport-title">Agricultura</div>
+        </div>
+        <p class="aport-body">México es el centro de origen del maíz, el cacao, el chile, el aguacate, el tomate, la vainilla y cientos de plantas más. La milpa —sistema de cultivo indígena— es reconocida como una de las más sostenibles del mundo. Los pueblos originarios desarrollaron técnicas como las chinampas, que permiten cultivar sobre agua.</p>
+        <div class="aport-tags">
+          <span class="tag" style="background:#E67E22">Milpa</span>
+          <span class="tag" style="background:#E67E22">Chinampas</span>
+          <span class="tag" style="background:#E67E22">Semillas nativas</span>
+          <span class="tag" style="background:#E67E22">Maíz</span>
+        </div>
+      </div>
+
+      <div class="aport-card reveal reveal-delay-1" style="--ac:#27AE60">
+        <div class="aport-header">
+          <div class="aport-icon" style="background:#27AE60">🌿</div>
+          <div class="aport-title">Medicina Tradicional</div>
+        </div>
+        <p class="aport-body">Con más de 3,000 especies de plantas medicinales identificadas, la herbolaria indígena forma la base de la medicina tradicional mexicana. El IMSS reconoce el valor de los médicos tradicionales como curanderos, parteras y hueseros, quienes atienden a millones de personas en comunidades apartadas.</p>
+        <div class="aport-tags">
+          <span class="tag" style="background:#27AE60">Herbolaria</span>
+          <span class="tag" style="background:#27AE60">Temazcal</span>
+          <span class="tag" style="background:#27AE60">Parteras</span>
+        </div>
+      </div>
+
+      <div class="aport-card reveal reveal-delay-2" style="--ac:#C0392B">
+        <div class="aport-header">
+          <div class="aport-icon" style="background:#C0392B">🍫</div>
+          <div class="aport-title">Gastronomía</div>
+        </div>
+        <p class="aport-body">La cocina tradicional mexicana, declarada Patrimonio Cultural Inmaterial de la Humanidad, es creación de los pueblos indígenas. El mole, el pozole, los tamales, el mezcal y el chocolate son herencias vivas. Los mercados indígenas son espacios de intercambio cultural y culinario invaluables.</p>
+        <div class="aport-tags">
+          <span class="tag" style="background:#C0392B">Mole</span>
+          <span class="tag" style="background:#C0392B">Cacao</span>
+          <span class="tag" style="background:#C0392B">Tamales</span>
+          <span class="tag" style="background:#C0392B">Mezcal</span>
+        </div>
+      </div>
+
+      <div class="aport-card reveal reveal-delay-3" style="--ac:#8E44AD">
+        <div class="aport-header">
+          <div class="aport-icon" style="background:#8E44AD">🧵</div>
+          <div class="aport-title">Artesanía</div>
+        </div>
+        <p class="aport-body">Los textiles otomíes, la alfarería oaxaqueña, los alebrijes, las lacas michoacanas y la platería taxqueña son expresiones artísticas de nivel mundial. Cada pieza artesanal es portadora de historia, identidad y cosmovisión. México exporta artesanía indígena reconocida en todo el planeta.</p>
+        <div class="aport-tags">
+          <span class="tag" style="background:#8E44AD">Textiles</span>
+          <span class="tag" style="background:#8E44AD">Alfarería</span>
+          <span class="tag" style="background:#8E44AD">Alebrijes</span>
+        </div>
+      </div>
+
+      <div class="aport-card reveal reveal-delay-4" style="--ac:#1ABC9C">
+        <div class="aport-header">
+          <div class="aport-icon" style="background:#1ABC9C">🌳</div>
+          <div class="aport-title">Cuidado de la Naturaleza</div>
+        </div>
+        <p class="aport-body">Los pueblos indígenas custodian el 80% de la biodiversidad mundial en sus territorios. Sus sistemas de manejo forestal comunitario, como los ejidos forestales de Oaxaca, son modelos internacionales de conservación. Su cosmovisión entiende a la naturaleza como un ser vivo que merece respeto y cuidado.</p>
+        <div class="aport-tags">
+          <span class="tag" style="background:#1ABC9C">Biodiversidad</span>
+          <span class="tag" style="background:#1ABC9C">Bosques</span>
+          <span class="tag" style="background:#1ABC9C">Agua</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="textil-banner"></div>
+
+<!-- DISTRIBUCIÓN -->
+<section id="distribucion">
+  <div class="section-inner">
+    <p class="section-label reveal">✦ Territorios originarios</p>
+    <h2 class="reveal">Distribución <span>Geográfica</span></h2>
+    <p class="intro-text reveal">
+      Las comunidades indígenas se distribuyen a lo largo de todo el territorio mexicano, con mayor concentración en el sur y sureste del país. Sus territorios son fuente de biodiversidad y cultura.
+    </p>
+
+    <div class="mapa-container">
+      <!-- Mapa SVG estilizado de México -->
+      <div class="mapa-svg-wrap reveal">
+        <svg viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
+          <!-- Fondo -->
+          <rect width="500" height="380" fill="#0d1f16" rx="8"/>
+          <!-- Silueta simplificada de México -->
+          <g opacity="0.3">
+            <rect x="30" y="30" width="440" height="320" rx="10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          </g>
+
+          <!-- Regiones de color (representación artística) -->
+          <!-- Norte -->
+          <ellipse cx="200" cy="100" rx="140" ry="55" fill="#1B4332" opacity="0.7"/>
+          <text x="200" y="96" text-anchor="middle" fill="#52B788" font-size="10" font-family="Nunito" font-weight="bold">NORTE</text>
+          <text x="200" y="110" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="8" font-family="Nunito">Rarámuri · Mayo · Yaqui · Tohono O'odham</text>
+
+          <!-- Occidente -->
+          <ellipse cx="130" cy="195" rx="85" ry="50" fill="#2D6A4F" opacity="0.8"/>
+          <text x="130" y="191" text-anchor="middle" fill="#74C69D" font-size="10" font-family="Nunito" font-weight="bold">OCCIDENTE</text>
+          <text x="130" y="205" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="8" font-family="Nunito">Purépecha · Huichol · Cora</text>
+
+          <!-- Centro -->
+          <ellipse cx="270" cy="195" rx="75" ry="45" fill="#40916C" opacity="0.8"/>
+          <text x="270" y="191" text-anchor="middle" fill="#B7E4C7" font-size="10" font-family="Nunito" font-weight="bold">CENTRO</text>
+          <text x="270" y="205" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="8" font-family="Nunito">Náhuatl · Otomí · Mazahua</text>
+
+          <!-- Sur-Sureste -->
+          <ellipse cx="310" cy="290" rx="130" ry="55" fill="#52B788" opacity="0.8"/>
+          <text x="310" y="286" text-anchor="middle" fill="#1B4332" font-size="10" font-family="Nunito" font-weight="bold">SUR-SURESTE</text>
+          <text x="310" y="300" text-anchor="middle" fill="rgba(0,0,0,0.6)" font-size="8" font-family="Nunito">Maya · Zapoteco · Mixteco · Tzeltal · Tojolabal</text>
+
+          <!-- Golfo -->
+          <ellipse cx="380" cy="190" rx="65" ry="45" fill="#1ABC9C" opacity="0.6"/>
+          <text x="380" y="186" text-anchor="middle" fill="#fff" font-size="10" font-family="Nunito" font-weight="bold">GOLFO</text>
+          <text x="380" y="200" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8" font-family="Nunito">Totonaca · Tepehua</text>
+
+          <!-- Puntos destacados -->
+          <circle cx="200" cy="100" r="5" fill="#F1C40F" opacity="0.9"/>
+          <circle cx="130" cy="195" r="5" fill="#E67E22" opacity="0.9"/>
+          <circle cx="270" cy="195" r="5" fill="#C0392B" opacity="0.9"/>
+          <circle cx="310" cy="290" r="6" fill="#27AE60" opacity="0.9"/>
+          <circle cx="380" cy="190" r="5" fill="#1ABC9C" opacity="0.9"/>
+
+          <!-- Leyenda -->
+          <text x="30" y="360" fill="rgba(255,255,255,0.4)" font-size="9" font-family="Nunito">★ Mayor presencia indígena en sur y sureste</text>
+        </svg>
+      </div>
+
+      <div class="regiones-list">
+        <div class="region-item reveal" style="--rc:#F1C40F">
+          <div class="region-icon">🏜️</div>
+          <div>
+            <div class="region-name">Norte y Noroeste</div>
+            <div class="region-desc">Chihuahua, Sonora y Sinaloa albergan a los Rarámuri (Tarahumaras), Yaqui y Mayo. Sus territorios incluyen la Sierra Tarahumara y las Barrancas del Cobre.</div>
+          </div>
+        </div>
+        <div class="region-item reveal reveal-delay-1" style="--rc:#E67E22">
+          <div class="region-icon">🌄</div>
+          <div>
+            <div class="region-name">Occidente</div>
+            <div class="region-desc">Jalisco, Nayarit y Michoacán son hogar de los Huicholes (Wixáritari), Coras y Purépechas, guardianes de tradiciones espirituales únicas.</div>
+          </div>
+        </div>
+        <div class="region-item reveal reveal-delay-2" style="--rc:#C0392B">
+          <div class="region-icon">🏙️</div>
+          <div>
+            <div class="region-name">Centro</div>
+            <div class="region-desc">El Altiplano Central concentra el mayor número de hablantes de Náhuatl. Estados de México, Hidalgo, Puebla y Tlaxcala tienen fuerte presencia Otomí y Mazahua.</div>
+          </div>
+        </div>
+        <div class="region-item reveal reveal-delay-3" style="--rc:#27AE60">
+          <div class="region-icon">🌿</div>
+          <div>
+            <div class="region-name">Sur-Sureste</div>
+            <div class="region-desc">Oaxaca, Chiapas y la Península de Yucatán concentran la mayor diversidad: Zapotecos, Mixtecos, Mayas, Tzeltales y más de 20 grupos más conviven en estos territorios.</div>
+          </div>
+        </div>
+        <div class="region-item reveal reveal-delay-4" style="--rc:#1ABC9C">
+          <div class="region-icon">🌊</div>
+          <div>
+            <div class="region-name">Golfo y Caribe</div>
+            <div class="region-desc">Veracruz es hogar de los Totonacas y Tepehuas. La Rivera Maya alberga comunidades mayas que mantienen vivas sus tradiciones ancestrales.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separador"></div>
+
+<!-- RETOS -->
+<section id="retos">
+  <div class="section-inner">
+    <p class="section-label reveal">✦ Desafíos del presente</p>
+    <h2 class="reveal">Retos <span>Actuales</span></h2>
+    <p class="intro-text reveal">
+      A pesar de su enorme contribución a la identidad y riqueza de México, los pueblos indígenas enfrentan profundas desigualdades que requieren atención urgente de la sociedad y el Estado.
+    </p>
+
+    <div class="retos-grid">
+
+      <div class="reto-card reveal" style="--rc:#C0392B">
+        <div class="reto-icon">📊</div>
+        <div class="reto-title">Pobreza y Desigualdad</div>
+        <p class="reto-desc">Los municipios con mayor población indígena concentran los más altos índices de pobreza extrema del país. La brecha económica entre comunidades indígenas y no indígenas sigue siendo una de las más pronunciadas de América Latina.</p>
+        <div class="reto-stat">69%</div>
+        <div class="reto-stat-label">de población indígena en pobreza (CONEVAL)</div>
+      </div>
+
+      <div class="reto-card reveal reveal-delay-1" style="--rc:#E67E22">
+        <div class="reto-icon">🏥</div>
+        <div class="reto-title">Acceso Limitado a Salud</div>
+        <p class="reto-desc">Muchas comunidades indígenas se encuentran en zonas de difícil acceso, sin clínicas ni hospitales cercanos. La mortalidad materna e infantil en estas comunidades supera significativamente el promedio nacional.</p>
+        <div class="reto-stat">3x</div>
+        <div class="reto-stat-label">más alta mortalidad materna vs promedio nacional</div>
+      </div>
+
+      <div class="reto-card reveal reveal-delay-2" style="--rc:#2980B9">
+        <div class="reto-icon">📚</div>
+        <div class="reto-title">Educación Intercultural</div>
+        <p class="reto-desc">El analfabetismo en comunidades indígenas multiplica el promedio nacional. La falta de maestros bilingües, materiales en lenguas originarias y escuelas en localidades rurales limita el acceso a la educación de calidad.</p>
+        <div class="reto-stat">27%</div>
+        <div class="reto-stat-label">de adultos indígenas sin educación básica completa</div>
+      </div>
+
+      <div class="reto-card reveal reveal-delay-3" style="--rc:#8E44AD">
+        <div class="reto-icon">⚖️</div>
+        <div class="reto-title">Discriminación</div>
+        <p class="reto-desc">El racismo y la discriminación siguen siendo barreras reales. Personas indígenas enfrentan exclusión en el mercado laboral, el sistema educativo y los servicios de salud. La Encuesta Nacional sobre Discriminación documenta que son el grupo más discriminado.</p>
+        <div class="reto-stat">45%</div>
+        <div class="reto-stat-label">reporta haber sido discriminado (ENADIS)</div>
+      </div>
+
+      <div class="reto-card reveal reveal-delay-4" style="--rc:#1ABC9C">
+        <div class="reto-icon">🌍</div>
+        <div class="reto-title">Pérdida de Territorio</div>
+        <p class="reto-desc">Las comunidades indígenas enfrentan presiones sobre sus territorios ancestrales por megaproyectos, actividades extractivas y desplazamiento forzado. La falta de reconocimiento legal de sus tierras agrava esta situación.</p>
+        <div class="reto-stat">60%</div>
+        <div class="reto-stat-label">sin título legal de sus tierras</div>
+      </div>
+
+      <div class="reto-card reveal" style="--rc:#27AE60">
+        <div class="reto-icon">🗣️</div>
+        <div class="reto-title">Pérdida de Lenguas</div>
+        <p class="reto-desc">De las 68 lenguas indígenas reconocidas, varias se encuentran en riesgo crítico de desaparición. La migración a ciudades, la falta de transmisión intergeneracional y la ausencia de políticas educativas adecuadas amenazan este patrimonio lingüístico.</p>
+        <div class="reto-stat">16</div>
+        <div class="reto-stat-label">lenguas en peligro crítico de extinción</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="textil-banner"></div>
+
+<!-- DERECHOS -->
+<section id="derechos">
+  <div class="section-inner">
+    <p class="section-label reveal" style="color:rgba(255,255,255,0.5)">✦ Hacia la justicia</p>
+    <h2 class="reveal">Respeto, <span>Derechos</span> y Patrimonio</h2>
+
+    <div class="derechos-content">
+      <div class="derechos-text">
+        <p class="intro-text reveal">
+          Proteger los derechos de los pueblos indígenas no es solo un imperativo legal, es una responsabilidad ética de toda la sociedad. Su patrimonio cultural es un bien de toda la humanidad.
+        </p>
+        <div class="derechos-list">
+          <div class="derecho-item reveal reveal-delay-1">
+            <div class="derecho-num">1</div>
+            <p class="derecho-txt"><strong>Derecho a la autodeterminación:</strong> Los pueblos indígenas tienen derecho a determinar libremente su condición política y buscar libremente su desarrollo económico, social y cultural.</p>
+          </div>
+          <div class="derecho-item reveal reveal-delay-2">
+            <div class="derecho-num">2</div>
+            <p class="derecho-txt"><strong>Consulta previa:</strong> El Estado debe consultar a los pueblos indígenas antes de adoptar medidas que afecten sus territorios, recursos o formas de vida.</p>
+          </div>
+          <div class="derecho-item reveal reveal-delay-3">
+            <div class="derecho-num">3</div>
+            <p class="derecho-txt"><strong>Derechos lingüísticos:</strong> Las lenguas indígenas son lenguas nacionales. Tienen la misma validez que el español en su territorio y contexto.</p>
+          </div>
+          <div class="derecho-item reveal reveal-delay-4">
+            <div class="derecho-num">4</div>
+            <p class="derecho-txt"><strong>Propiedad intelectual colectiva:</strong> Los conocimientos, diseños, ceremonias y expresiones culturales de los pueblos deben protegerse contra su apropiación o uso indebido.</p>
+          </div>
+          <div class="derecho-item reveal">
+            <div class="derecho-num">5</div>
+            <p class="derecho-txt"><strong>Educación intercultural bilingüe:</strong> Los niños indígenas tienen derecho a recibir educación en su lengua materna y a aprender sobre su propia cultura e historia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-box reveal">
+        <p class="quote-text">"Un país que olvida sus raíces se marchita. Honrar a los pueblos indígenas es honrar la profundidad de lo que somos como nación."</p>
+        <p style="color:rgba(255,255,255,0.5); font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; margin-top:0.5rem">— Reflexión sobre identidad nacional</p>
+
+        <div style="margin-top:2rem">
+          <p style="font-size:0.8rem; color:rgba(255,255,255,0.5); letter-spacing:1px; text-transform:uppercase; margin-bottom:0.8rem">Marcos legales de protección</p>
+          <div style="display:flex; flex-direction:column; gap:0.5rem">
+            <div style="background:rgba(255,255,255,0.08); padding:0.7rem 1rem; border-radius:8px; font-size:0.82rem; color:rgba(255,255,255,0.75)">
+              📜 Artículo 2° Constitucional — Derechos indígenas en México
+            </div>
+            <div style="background:rgba(255,255,255,0.08); padding:0.7rem 1rem; border-radius:8px; font-size:0.82rem; color:rgba(255,255,255,0.75)">
+              🌐 Declaración ONU sobre Pueblos Indígenas (2007)
+            </div>
+            <div style="background:rgba(255,255,255,0.08); padding:0.7rem 1rem; border-radius:8px; font-size:0.82rem; color:rgba(255,255,255,0.75)">
+              ⚖️ Convenio 169 de la OIT — México ratificó en 1990
+            </div>
+            <div style="background:rgba(255,255,255,0.08); padding:0.7rem 1rem; border-radius:8px; font-size:0.82rem; color:rgba(255,255,255,0.75)">
+              🗣️ Ley General de Derechos Lingüísticos (2003)
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-symbols">
+          <div class="qs">🪶</div><div class="qs">🌽</div><div class="qs">🌺</div>
+          <div class="qs">🌿</div><div class="qs">🦅</div><div class="qs">🌊</div>
+          <div class="qs">🏔️</div><div class="qs">🌙</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separador"></div>
+
+<!-- FOOTER -->
+<footer class="patron">
+  <div class="logo">🌿 Pueblos Indígenas de México</div>
+  <div class="footer-ornaments">🪶 🌽 🦅 🌺 🌿</div>
+  <p>Página educativa dedicada a honrar, visibilizar y celebrar a los pueblos originarios de México.<br>Su sabiduría, lenguas y culturas son patrimonio vivo de la humanidad.</p>
+  <p style="margin-top:1.5rem; font-size:0.75rem; color:rgba(255,255,255,0.3)">
+    Fuentes: INEGI · CDI · CONEVAL · INALI · UNESCO · ONU · ENADIS
+  </p>
+</footer>
+
+<script>
+  // ── NAV MOBILE TOGGLE ──
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('nav-menu');
+  toggle.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── NAV ACTIVE HIGHLIGHT ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav ul li a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--amarillo)' : '';
+    });
+  });
+
+  // ── PUEBLO CARD CLICK ──
+  document.querySelectorAll('.pueblo-card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.style.transform = 'scale(0.97)';
+      setTimeout(() => card.style.transform = '', 150);
+    });
+  });
+</script>
+
+</body>
+</html>
